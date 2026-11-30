@@ -26,7 +26,7 @@ export default function Talk() {
     <Screen>
       <Back onPress={() => router.back()} />
       <Title>Talk to us privately</Title>
-      <Body>Nobody you’re talking with can see this, and that includes the companions. We usually reply the same day, but we can’t respond in an emergency. If someone is in danger now, call 999.</Body>
+      <Body>Nobody you’re talking with can see this, and that includes the Companions. We usually reply the same day, but we can’t respond in an emergency. If someone is in danger now, call 999.</Body>
       {WHY.map((w, n) => (
         <Opt key={w} label={w} multi on={why.includes(n)} onPress={() => setWhy(why.includes(n) ? why.filter((x) => x !== n) : [...why, n])} />
       ))}

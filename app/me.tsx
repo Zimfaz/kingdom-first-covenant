@@ -24,7 +24,7 @@ export default function Me() {
       <Row title="My answers" onPress={() => router.push('/questions')} />
       <Label>Introductions</Label>
       <Row title="Who I’m open to" onPress={() => router.push('/open')} />
-      <Row title="My companion" note="You’ll choose one before a conversation" onPress={() => router.push('/companion')} />
+      <Row title="My Companion" note="You’ll choose one before a conversation" onPress={() => router.push('/companion')} />
       <Row title="Pause introductions" note={a.paused ? 'Paused' : undefined} onPress={() => router.push('/pause')} />
       <Label>Help and safety</Label>
       <Row title="Get help now" onPress={() => router.push('/help')} />
