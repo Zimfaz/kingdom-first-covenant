@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, usePathname } from 'expo-router';
 import { TEST_BUILD } from '@/lib/onboarding';
@@ -10,7 +10,9 @@ const TABS: [Tab, string, string][] = [['home', 'Home', '/home'], ['intros', 'In
 
 /** A page. With `tab`, a header with a labelled Help button sits at the top and the tab bar at the bottom,
  * padded above the home bar. In the test version a strip on every screen says to use made-up answers. */
-export function Screen({ children, tab, help }: { children: React.ReactNode; tab?: Tab; help?: boolean }) {
+/** `foot`: the screen's main button (and its one-line reason), fixed to the foot of long screens so it is never
+ * scrolled out of reach (milestone 1 review, 26 Nov, UI and UX). The keyboard pushes it up instead of covering it. */
+export function Screen({ children, tab, help, foot }: { children: React.ReactNode; tab?: Tab; help?: boolean; foot?: React.ReactNode }) {
   const p = usePalette();
   const insets = useSafeAreaInsets();
   const path = usePathname();
@@ -29,7 +31,12 @@ export function Screen({ children, tab, help }: { children: React.ReactNode; tab
           </Pressable>
         </View>
       )}
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: space.xl, paddingTop: tab || help ? space.s : space.xl, paddingBottom: space.xxl }}>{children}</ScrollView>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={{ padding: space.xl, paddingTop: tab || help ? space.s : space.xl, paddingBottom: space.xxl }}>{children}</ScrollView>
+        {foot && (
+          <View style={{ borderTopWidth: 1, borderTopColor: p.line, backgroundColor: p.surface, paddingHorizontal: space.xl, paddingTop: space.m, paddingBottom: space.m, gap: space.s }}>{foot}</View>
+        )}
+      </KeyboardAvoidingView>
       {tab && (
         <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderTopWidth: 1, borderTopColor: p.line, backgroundColor: p.surface, paddingBottom: insets.bottom }}>
           {TABS.map(([k, label, href]) => {

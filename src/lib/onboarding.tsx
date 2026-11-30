@@ -20,8 +20,10 @@ export type Answers = {
   /** Set-up finished (the person has reached the questions); used for routing and Back. */
   setupDone: boolean;
   paused: false | 'two weeks' | 'a month' | 'until I start again';
+  /** Consents given in this session ('faith', 'story'); the server keeps dated rows later (give_consent). */
+  consents: string[];
 };
-const empty: Answers = { firstName: '', sex: null, town: '', church: null, parish: '', story: null, openHist: [], openTrad: [], ans: {}, must: [], setupDone: false, paused: false };
+const empty: Answers = { firstName: '', sex: null, town: '', church: null, parish: '', story: null, openHist: [], openTrad: [], ans: {}, must: [], setupDone: false, paused: false, consents: [] };
 
 const Ctx = React.createContext<{ a: Answers; set: (patch: Partial<Answers>) => void; reset: () => void }>({ a: empty, set: () => {}, reset: () => {} });
 

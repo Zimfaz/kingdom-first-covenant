@@ -17,7 +17,7 @@ export default function Basics() {
       <Opt label="Man" on={a.sex === 'man'} onPress={() => set({ sex: 'man' })} />
       <Field label="Where you live" value={a.town} onChangeText={(t) => set({ town: t })} placeholder="e.g. Leeds" hint="We show your town, never your address or postcode." />
       {!(a.firstName.trim() && a.sex && a.town.trim()) && <Body small muted>Add your first name, woman or man, and where you live to continue.</Body>}
-      <Button kind="primary" label={edit ? 'Save' : 'Next'} disabled={!(a.firstName.trim() && a.sex && a.town.trim())} onPress={() => (edit ? router.back() : router.push('/faith'))} />
+      <Button kind="primary" label={edit ? 'Save' : 'Next'} disabled={!(a.firstName.trim() && a.sex && a.town.trim())} onPress={() => (edit ? router.back() : router.push(a.consents.includes('faith') ? '/faith' : ('/consent?k=faith' as never)))} />
     </Screen>
   );
 }

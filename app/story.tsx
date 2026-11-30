@@ -16,7 +16,10 @@ export default function StoryScreen() {
   const { a, set } = useAnswers();
   const divorced = a.story === 'divorced' || a.story === 'nullity' || a.story === 'permission' || a.story === 'process';
   return (
-    <Screen>
+    <Screen foot={<>
+      {!a.story && <Body small muted>Choose one to continue.</Body>}
+      <Button kind="primary" label={a.setupDone ? 'Save' : 'Next'} disabled={!a.story} onPress={() => (a.setupDone ? router.back() : router.push('/open'))} />
+    </>}>
       <Back onPress={() => router.back()} />
       <Eyebrow>About you</Eyebrow>
       <Title>Your story so far</Title>
@@ -31,8 +34,6 @@ export default function StoryScreen() {
       )}
       <Body small muted>Why we ask: churches have different teaching about marriage after divorce. Telling the truth here means you’re only introduced to people who can marry you with a clear conscience, in a church that can bless it.</Body>
       <Opt label="I’m separated but not yet divorced" on={false} onPress={() => router.push('/separated')} />
-      {!a.story && <Body small muted>Choose one to continue.</Body>}
-      <Button kind="primary" label={a.setupDone ? 'Save' : 'Next'} disabled={!a.story} onPress={() => (a.setupDone ? router.back() : router.push('/open'))} />
     </Screen>
   );
 }
